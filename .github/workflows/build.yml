@@ -1,0 +1,12 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ -shared -fPIC -O2 -static-libstdc++ voicefx.cpp -o libvoicefx.so -ldl -lm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libvoicefx-arm64
+          path: libvoicefx.so
